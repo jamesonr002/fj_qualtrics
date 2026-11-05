@@ -12,7 +12,7 @@ fn = pl.read_excel(DATA_DIR / "raw/FN_r1_1.xlsx")
 fw = pl.read_excel(DATA_DIR / "raw/FW_r1_1.xlsx")
 mn = pl.read_excel(DATA_DIR / "raw/MN_r1_1.xlsx")
 mw = pl.read_excel(DATA_DIR / "raw/MW_r1_1.xlsx")
-
+r2_h = pl.read_excel(DATA_DIR / "raw/employee_r2_hard_nosep_1_qualtrics.xlsx")
 
 def clean(data):
     tmp = (
@@ -55,9 +55,12 @@ def get_mean_scores(task):
         return merged.filter(pl.col.hard == "1").select(pl.mean("sth_total_correct"))
 
 # TODO: pull in r2 data and match all users between r1 and r2
-
-
 merged = pl.concat([clean(fn), clean(fw), clean(mn), clean(mw)]).with_row_index("index")
+
+r2_h = r2_h.select(pl.all().name.to_lowercase())
+merged = merged.join(r2_h, on="prolific_pid", how="left")
+print(merged.sample(10))
+
 merged.write_csv(DATA_DIR / "clean/data_build.csv")
 
 
