@@ -13,7 +13,7 @@ fn = pl.read_excel(DATA_DIR / "raw/FN_r1_1.xlsx")
 fw = pl.read_excel(DATA_DIR / "raw/FW_r1_1.xlsx")
 mn = pl.read_excel(DATA_DIR / "raw/MN_r1_1.xlsx")
 mw = pl.read_excel(DATA_DIR / "raw/MW_r1_1.xlsx")
-# print(mw.columns)
+print(mw.columns)
 r2_h = pl.read_excel(DATA_DIR / "raw/employee_r2_hard_nosep_1_qualtrics.xlsx")
 
 
